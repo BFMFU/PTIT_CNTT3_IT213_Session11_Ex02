@@ -1,0 +1,50 @@
+langfuse:
+    host: http://localhost:3000
+    public-key: pk-lf-123456789
+    secret-key: sk-lf-123456789
+management:
+    endpoints:
+        web:
+            exposure:
+                include: health,info,metrics,prometheus,tracing
+    otlp:
+        tracing:
+            endpoint: http://localhost:3000/api/public/otel/v1/traces
+            headers:
+                Authorization: Basic cGstbGYtMTIzNDU2Nzg5OnNrLWxmLTEyMzQ1Njc4OQ==
+    tracing:
+        propagation:
+            type: W3C
+        sampling:
+            probability: 1.0
+otel:
+    bsp:
+        export:
+            timeout: 3000ms
+        max:
+            export:
+                batch:
+                    size: 512
+            queue:
+                size: 2048
+        schedule:
+            delay: 5000ms
+    exporter:
+        otlp:
+            endpoint: http://localhost:3000/api/public/otel/v1/traces
+            headers:
+                Authorization: Basic cGstbGYtMTIzNDU2Nzg5OnNrLWxmLTEyMzQ1Njc4OQ==
+            protocol: http/protobuf
+            timeout: 3000ms
+    sdk:
+        disabled: false
+    traces:
+        exporter: otlp
+server:
+    port: 8080
+spring:
+    ai:
+        openai:
+            api-key: ${OPEN_ROUTER_API_KEY}
+    application:
+        name: BaiTap
